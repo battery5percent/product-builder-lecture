@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>안녕하세요</title>
+    <title>동물상 테스트</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+    <script defer src="./animal-test.js"></script>
     <style>
         :root {
             color-scheme: light;
@@ -64,6 +67,37 @@
             border-radius: 15px;
         }
 
+        .animal-test {
+            padding: 20px;
+            margin-bottom: 32px;
+            border: 1px solid var(--muted);
+            border-radius: 15px;
+        }
+
+        .animal-test input {
+            display: block;
+            max-width: 100%;
+            margin: 12px auto;
+            font: inherit;
+        }
+
+        .animal-test img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            border-radius: 12px;
+        }
+
+        .animal-test button:disabled {
+            opacity: 0.65;
+            cursor: default;
+        }
+
+        .animal-test p {
+            color: var(--muted);
+        }
+
         .partnership,
         .comments {
             margin-top: 32px;
@@ -101,6 +135,16 @@
     <main>
         <button id="theme-toggle" type="button">다크 모드로 전환</button>
         <h1>안녕하세요</h1>
+        <section class="animal-test" aria-labelledby="animal-title">
+            <h2 id="animal-title">동물상 테스트</h2>
+            <p id="animal-hint">얼굴이 잘 보이는 사진으로 강아지상과 고양이상 중 어느 쪽에 가까운지 확인해 보세요. 사진은 브라우저에서만 처리됩니다.</p>
+            <label for="animal-photo">테스트할 사진</label>
+            <input id="animal-photo" type="file" accept="image/*" aria-describedby="animal-hint">
+            <img id="animal-preview" alt="선택한 사진 미리보기" hidden>
+            <button id="animal-predict" type="button" disabled>동물상 확인</button>
+            <p id="animal-status" role="status"></p>
+            <div id="animal-result" aria-live="polite"></div>
+        </section>
         <button type="button" onclick="showCat()">🐱 랜덤 고양이 사진 보기</button>
         <p id="status" role="status"></p>
         <img id="cat-image" alt="랜덤 고양이 사진">
