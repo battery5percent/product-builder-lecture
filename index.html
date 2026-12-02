@@ -64,7 +64,8 @@
             border-radius: 15px;
         }
 
-        .partnership {
+        .partnership,
+        .comments {
             margin-top: 32px;
             padding-top: 20px;
             border-top: 1px solid var(--muted);
@@ -116,6 +117,12 @@
                 </label>
                 <button type="submit">문의 보내기</button>
             </form>
+        </section>
+        <section class="comments" aria-labelledby="comments-title">
+            <h2 id="comments-title">댓글</h2>
+            <div id="disqus_thread"></div>
+            <p id="disqus-status" role="status" hidden>댓글을 불러오지 못했습니다. 잠시 후 페이지를 새로고침해 주세요.</p>
+            <noscript>댓글을 보려면 JavaScript를 활성화해 주세요.</noscript>
         </section>
     </main>
 
@@ -184,5 +191,21 @@
         }
     </script>
 
+    <script>
+        var disqus_config = function () {
+            this.page.url = "https://battery5percent.github.io/product-builder-lecture/";
+            this.page.identifier = "product-builder-lecture-home";
+        };
+
+        (function () {
+            const script = document.createElement("script");
+            script.src = "https://productbuilder-j3dll2xhk4.disqus.com/embed.js";
+            script.setAttribute("data-timestamp", Date.now());
+            script.addEventListener("error", () => {
+                document.getElementById("disqus-status").hidden = false;
+            });
+            document.head.appendChild(script);
+        })();
+    </script>
 </body>
 </html>
