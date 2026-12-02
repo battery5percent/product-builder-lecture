@@ -3,208 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>자기소개</title>
-
+    <title>안녕하세요</title>
     <style>
-        /* 전체 페이지 디자인 */
-        * {
-            box-sizing: border-box;
+        :root {
+            color-scheme: light;
+            --background: #f1f5f9;
+            --text: #172033;
+            --muted: #475569;
+            --button: #1d4ed8;
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --background: #0f172a;
+            --text: #f1f5f9;
+            --muted: #cbd5e1;
+            --button: #1d4ed8;
         }
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f1f5f9;
-            color: #334155;
-            line-height: 1.8;
+            background: var(--background);
+            color: var(--text);
+            font-family: system-ui, sans-serif;
         }
 
-        /* 상단 소개 영역 */
-        header {
-            background: linear-gradient(135deg, #0f172a, #2563eb);
-            color: white;
-            text-align: center;
-            padding: 70px 20px;
-        }
-
-        header h1 {
-            font-size: 36px;
-            margin: 0;
-        }
-
-        header p {
-            color: #cbd5e1;
-        }
-
-        /* 본문 영역 */
         main {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        /* 각 소개 카드 */
-        section {
-            background-color: white;
-            padding: 25px 30px;
-            margin-bottom: 20px;
-            border-radius: 16px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-        }
-
-        h2 {
-            color: #1e3a8a;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 10px;
-        }
-
-        a {
-            color: #2563eb;
-            text-decoration: none;
-            margin-right: 15px;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        /* 고양이 영역 */
-        .cat-section {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 48px 20px;
             text-align: center;
         }
 
         button {
-            background-color: #2563eb;
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            font-size: 17px;
+            border: 0;
             border-radius: 10px;
+            padding: 12px 18px;
+            background: var(--button);
+            color: white;
+            font: inherit;
             cursor: pointer;
-            transition: 0.2s;
         }
 
-        button:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-3px);
+        #theme-toggle {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--muted);
+        }
+
+        #status {
+            color: var(--muted);
         }
 
         #cat-image {
             display: none;
             width: 100%;
-            max-width: 450px;
             max-height: 450px;
             object-fit: contain;
-            margin: 25px auto 0;
+            margin: 20px auto 0;
             border-radius: 15px;
-        }
-
-        #status {
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        footer {
-            background-color: #0f172a;
-            color: #cbd5e1;
-            text-align: center;
-            padding: 25px;
         }
     </style>
 </head>
-
 <body>
-
-    <header>
-        <h1> 장대규입니다!</h1>
-        <p>Welcome to my personal website.</p>
-    </header>
-
     <main>
-        <section>
-            <h2>👋 About Me</h2>
-            <p>부산대학교에서 컴퓨터공학을 공부하고 있습니다.</p>
-            <p>새로운 기술을 배우고 아이디어를 직접 구현하는 것을 좋아합니다.</p>
-        </section>
-
-        <section>
-            <h2>🎓 Education</h2>
-            <ul>
-                <li>부산대학교 23학번</li>
-                <li>정보컴퓨터공학부</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>💻 Skills</h2>
-            <ul>
-                <li>Python</li>
-                <li>Java</li>
-                <li>Algorithm &amp; Data Structures</li>
-                <li>HTML, CSS, JavaScript (Learning)</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>🏆 Achievements</h2>
-            <ul>
-                <li>PCCP Level 3</li>
-                <li>OPIc IH</li>
-                <li>채널PNU AI 영상 공모전 최우수상 - 골든레코드</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>🎹 Hobbies</h2>
-            <ul>
-                <li>피아노 연주</li>
-                <li>영화 및 드라마 감상</li>
-                <li>영어 공부</li>
-                <li>요리</li>
-                <li>알고리즘 문제 해결</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>🚀 My Goals</h2>
-            <ol>
-                <li>개인 웹사이트 개발 및 배포</li>
-                <li>개인 모바일 앱 개발</li>
-                <li>개인 게임 개발</li>
-                <li>해커톤 및 팀 프로젝트 참여</li>
-                <li>소프트웨어 개발자 인턴 도전</li>
-            </ol>
-        </section>
-
-        <section>
-            <h2>🔗 Links</h2>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
-                GitHub
-            </a>
-            <a href="https://www.acmicpc.net/user/theking" target="_blank" rel="noopener noreferrer">
-                Baekjoon
-            </a>
-        </section>
-
-        <!-- 고양이 사진 기능 -->
-        <section class="cat-section">
-            <h2>🐱 Random Cat</h2>
-            <p>버튼을 누르면 랜덤 고양이 사진이 나타납니다!</p>
-
-            <button onclick="showCat()">
-                🐱 고양이 사진 보기
-            </button>
-
-            <p id="status"></p>
-            <img id="cat-image" alt="랜덤 고양이 사진">
-        </section>
+        <button id="theme-toggle" type="button">다크 모드로 전환</button>
+        <h1>안녕하세요</h1>
+        <button type="button" onclick="showCat()">🐱 랜덤 고양이 사진 보기</button>
+        <p id="status" role="status"></p>
+        <img id="cat-image" alt="랜덤 고양이 사진">
     </main>
 
-    <footer>
-        <p>Copyright &copy; 2026 Jang Daegyu.</p>
-    </footer>
-
     <script>
+        const themeToggle = document.getElementById("theme-toggle");
+
+        themeToggle.addEventListener("click", () => {
+            const darkMode = document.documentElement.dataset.theme !== "dark";
+            document.documentElement.dataset.theme = darkMode ? "dark" : "light";
+            themeToggle.textContent = darkMode ? "화이트 모드로 전환" : "다크 모드로 전환";
+        });
+
         async function showCat() {
             const catImage = document.getElementById("cat-image");
             const status = document.getElementById("status");
