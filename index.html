@@ -63,6 +63,37 @@
             margin: 20px auto 0;
             border-radius: 15px;
         }
+
+        .partnership {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--muted);
+            text-align: left;
+        }
+
+        .partnership form,
+        .partnership label {
+            display: grid;
+            gap: 8px;
+        }
+
+        .partnership form {
+            gap: 16px;
+        }
+
+        .partnership input,
+        .partnership textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--muted);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--text);
+            font: inherit;
+        }
+
+        .partnership textarea {
+            resize: vertical;
+        }
     </style>
 </head>
 <body>
@@ -72,6 +103,20 @@
         <button type="button" onclick="showCat()">🐱 랜덤 고양이 사진 보기</button>
         <p id="status" role="status"></p>
         <img id="cat-image" alt="랜덤 고양이 사진">
+        <section class="partnership" aria-labelledby="partnership-title">
+            <h2 id="partnership-title">제휴 문의</h2>
+            <form action="https://formspree.io/f/xoedgyvp" method="post">
+                <label>
+                    회신 이메일
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label>
+                    문의 내용
+                    <textarea name="message" rows="5" required></textarea>
+                </label>
+                <button type="submit">문의 보내기</button>
+            </form>
+        </section>
     </main>
 
     <script>
